@@ -181,36 +181,7 @@ Tab:AddToggle({
 		end)
 	end
 })
-local AutoNextArea = true
-local AutoNextAreaLoop
 
-Tab:AddToggle({
-	Name = "tự động skip",
-	Default = true,
-	Callback = function(Value)
-		AutoNextArea = Value
-
-		if Value and not AutoNextAreaLoop then
-			AutoNextAreaLoop = task.spawn(function()
-				while true do
-					if AutoNextArea then
-						pcall(function()
-							workspace:WaitForChild("Dungeon")
-								:WaitForChild("Stages")
-								:WaitForChild("0")
-								:WaitForChild("NextArea")
-								:WaitForChild("DungeonNextAreaPad")
-								:WaitForChild("RE")
-								:WaitForChild("Interact")
-								:FireServer()
-						end)
-					end
-					task.wait(0.1)
-				end
-			end)
-		end
-	end
-})
 local SpamSkill108 = true
 
 Tab:AddToggle({
@@ -252,7 +223,7 @@ Tab:AddToggle({
 local SpamSkill108 = true
 
 Tab:AddToggle({
-	Name = "mmm",
+	Name = "Normal attack",
 	Default = false,
 	Callback = function(Value)
 		SpamSkill108 = Value
@@ -729,7 +700,7 @@ Tab:AddToggle({
 local AutoPhePha = true
 
 Tab:AddToggle({
-	Name = "Auto Phê Pha V2",
+	Name = "Tự động biến hình ",
 	Default = true,
 	Callback = function(Value)
 		AutoPhePha = Value
@@ -798,103 +769,14 @@ Tab:AddToggle({
 		end)
 	end
 })
-local AutoNextArea = true
-local AutoNextAreaLoop
 
-Tab:AddToggle({
-	Name = "Auto Next Area",
-	Default = true,
-	Callback = function(Value)
-		AutoNextArea = Value
-
-		if Value and not AutoNextAreaLoop then
-			AutoNextAreaLoop = task.spawn(function()
-				while true do
-					if AutoNextArea then
-						pcall(function()
-							workspace:WaitForChild("Dungeon")
-								:WaitForChild("Stages")
-								:WaitForChild("0")
-								:WaitForChild("NextArea")
-								:WaitForChild("DungeonNextAreaPad")
-								:WaitForChild("RE")
-								:WaitForChild("Interact")
-								:FireServer()
-						end)
-					end
-					task.wait(0.1)
-				end
-			end)
-		end
-	end
-})
-local AutoNextArea = true
-local AutoNextAreaLoop
-
-Tab:AddToggle({
-	Name = "Auto Next Area",
-	Default = true,
-	Callback = function(Value)
-		AutoNextArea = Value
-
-		if Value and not AutoNextAreaLoop then
-			AutoNextAreaLoop = task.spawn(function()
-				while true do
-					if AutoNextArea then
-						pcall(function()
-							workspace:WaitForChild("Dungeon")
-								:WaitForChild("Stages")
-								:WaitForChild("0")
-								:WaitForChild("NextArea")
-								:WaitForChild("DungeonNextAreaPad")
-								:WaitForChild("RE")
-								:WaitForChild("Interact")
-								:FireServer()
-						end)
-					end
-					task.wait(0.1)
-				end
-			end)
-		end
-	end
-})
-local AutoNextArea = false
-
-Tab:AddToggle({
-    Name = "Auto NextArea Proximity",
-    Default = false,
-    Callback = function(Value)
-        AutoNextArea = Value
-
-        if Value then
-            task.spawn(function()
-                while AutoNextArea do
-                    local stage = workspace:FindFirstChild("Dungeon")
-                        and workspace.Dungeon:FindFirstChild("Stages")
-                        and workspace.Dungeon.Stages:FindFirstChild("0")
-
-                    if stage then
-                        local prompt = stage.NextArea.Part.Attachment:FindFirstChild("ProximityPrompt")
-                        if prompt then
-                            pcall(function()
-                                fireproximityprompt(prompt)
-                            end)
-                        end
-                    end
-
-                    task.wait(0.1)
-                end
-            end)
-        end
-    end
-})
-
-OrionLib:Init()
+								
+                                
 local AutoNextArea = false
 local AutoThread
 
 Tab:AddToggle({
-    Name = "Auto NextArea Proximity",
+    Name = "Tự động bắt đầu Fix",
     Default = false,
     Callback = function(Value)
         AutoNextArea = Value
